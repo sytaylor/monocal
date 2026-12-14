@@ -14,11 +14,13 @@ concurrency:
 
 jobs:
   build:
-    # All three, because the build tools differ per system and each one's checksum is pinned separately.
+    # Both, because the build tools differ per system and each one's checksum is pinned separately.
+    # macOS is not here: GitHub's hosted macOS runners were too scarce to rely on (jobs were
+    # cancelled unstarted), and macOS is where releases are built and checked anyway.
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:

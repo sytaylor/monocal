@@ -77,7 +77,7 @@ You need a JDK (17 or newer) and the Android SDK with platform 35 and build tool
 ./gradlew lintDebug lintRelease
 ```
 
-CI runs exactly this on Linux, Windows and macOS on every push. The debug build is larger and debuggable. For the small release build:
+CI runs exactly this on Linux and Windows on every push, from a clean machine. Releases are built on macOS. The debug build is larger and debuggable. For the small release build:
 
 ```
 ./gradlew assembleRelease
