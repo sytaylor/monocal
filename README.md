@@ -87,10 +87,10 @@ apksigner sign --ks my.p12 --out Monocal.apk app/build/outputs/apk/release/app-r
 
 Android only installs an update over an app signed with the same key, so your own build will not install over the released one, or the reverse, without uninstalling first.
 
-**Pinned dependencies.** Every build dependency is pinned by SHA-256 in `gradle/verification-metadata.xml`, so an artifact that changes later stops the build. The hashes are what was first downloaded, checked against nothing else. After changing a plugin or dependency version, re-pin:
+**Pinned dependencies.** Every build dependency is pinned by SHA-256 in `gradle/verification-metadata.xml`, so an artifact that changes later stops the build. The hashes are what was first downloaded, checked against nothing else. After changing a plugin or dependency version, re-pin from an empty Gradle cache. With a warm cache Gradle skips files it already holds, and the next clean machine fails on them:
 
 ```
-./gradlew --write-verification-metadata sha256 --rerun-tasks clean testDebugUnitTest testReleaseUnitTest lintDebug lintRelease assembleDebug assembleRelease
+GRADLE_USER_HOME="$(mktemp -d)" ./gradlew --write-verification-metadata sha256 --rerun-tasks clean testDebugUnitTest testReleaseUnitTest lintDebug lintRelease assembleDebug assembleRelease
 ```
 
 That records the `aapt2` build for the system you ran it on. The entries for the other two systems were added by hand from Google's Maven repository: do the same for the new version, and let CI confirm it.
