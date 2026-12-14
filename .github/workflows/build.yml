@@ -1,0 +1,44 @@
+name: build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+# The jobs only read the repository. They hold no secrets and can write nothing back.
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # All three, because the build tools differ per system and each one's checksum is pinned separately.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      # Every action is pinned to an exact commit, so a moved tag cannot change what runs here.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: 17
+      # Also checks that gradle-wrapper.jar is a genuine Gradle release.
+      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
+      # Tests, lint, and the manifest promises: calendar read only, nothing else exported.
+      # Dependencies are checked against gradle/verification-metadata.xml as they download.
+      - run: ./gradlew --console=plain testDebugUnitTest testReleaseUnitTest lintDebug lintRelease assembleDebug assembleRelease
+      # A debug build for trying out a branch. Releases are signed and published by the maintainer.
+      - if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: monocal-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

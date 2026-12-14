@@ -77,7 +77,7 @@ You need a JDK (17 or newer) and the Android SDK with platform 35 and build tool
 ./gradlew lintDebug lintRelease
 ```
 
-The debug build is larger and debuggable. For the small release build:
+CI runs exactly this on Linux, Windows and macOS on every push. The debug build is larger and debuggable. For the small release build:
 
 ```
 ./gradlew assembleRelease
@@ -93,7 +93,7 @@ Android only installs an update over an app signed with the same key, so your ow
 ./gradlew --write-verification-metadata sha256 --rerun-tasks clean testDebugUnitTest testReleaseUnitTest lintDebug lintRelease assembleDebug assembleRelease
 ```
 
-That records the `aapt2` build for the system you ran it on. The entries for the other two systems were added by hand from Google's Maven repository: do the same for the new version.
+That records the `aapt2` build for the system you ran it on. The entries for the other two systems were added by hand from Google's Maven repository: do the same for the new version, and let CI confirm it.
 
 **Personal defaults (optional).** Copy `personal.properties.example` to `personal.properties` to choose which accounts are switched on at first run and which words make side strips. The file is ignored by git. Without it you get a generic build.
 
@@ -124,7 +124,7 @@ What stands between a bad input and a wrong calendar. Each came from a test, a m
 | Risk | What stops it |
 | --- | --- |
 | The app gains a permission, or a component other apps can start | `verifyReleasePromises` in `app/build.gradle.kts` reads the final merged manifest whenever an APK is packaged and fails the build. |
-| A build dependency changing after it was pinned | Checksums, as above. |
+| A build dependency changing after it was pinned | Checksums, as above. GitHub Actions pinned to commits. |
 | A link dressed up as a meeting link | A Join button appears only for the real hosts of Meet, Zoom, Teams and Webex, matched in full. A host that merely ends in `zoom.us`, or `zoom.us.example.com`, gets nothing. |
 | A stranger's invitation standing in for a real meeting | The vouching and organiser rules above. |
 | Text built to freeze or crash the app | Titles, places and notes are capped and cleaned where they are read. Link and notes parsing run in one pass with fixed limits. Invisible characters that reverse or hide text are removed. |
@@ -144,7 +144,6 @@ Done:
 - It is installed on one physical phone. Nothing has been measured there.
 
 Not done:
-- A build on Linux or Windows. The build tool for each is pinned, but only macOS has been run so far.
 - Phones from specific makers. Samsung, Xiaomi and others ship their own calendar storage. The code falls back when one refuses a column, but that path has not been exercised.
 - Accounts that are not Google: Exchange, CalDAV, local calendars.
 - Real holds from each sync tool. The Reclaim marker matches the text Reclaim writes. The other starting markers are the tools' web addresses and are unconfirmed. All are editable in Settings.
