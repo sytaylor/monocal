@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Monocal</string>
+    <string name="widget_name">Monocal agenda</string>
+    <string name="widget_description">Your next three weeks across every account, duplicates folded.</string>
+    <string name="widget_empty">Nothing coming up</string>
+    <string name="widget_add">New event</string>
+    <string name="widget_plus" translatable="false">+</string>
+</resources>

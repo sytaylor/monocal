@@ -1,0 +1,12 @@
+# Optional. Copy to personal.properties, which stays out of version control, and edit.
+# Leave the file out and the app is a generic build: every account starts switched on and no
+# side-strip words are set. Everything here except the last entry can also be changed in the app.
+
+# Accounts Monocal shows on first run, highest priority first. Every other account starts switched off.
+seedAccounts=you@work.example, you@side.example, you@personal.example
+
+# Words that mark a background block. An event whose title contains one is drawn as a slim side strip.
+stripWords=commute, focus time
+
+# Only if you already have Monocal installed under a different id and want this build to update it:
+# applicationId=com.example.monocal

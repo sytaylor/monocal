@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-colour version for themed icons: the front event as an outline, the two behind it as their top edges. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M38,35h40a5,5 0,0 1,5 5v6" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5" android:strokeLineCap="round"
+        android:pathData="M32,43.5h40a5,5 0,0 1,5 5" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.5"
+        android:pathData="M31,52h46a6,6 0,0 1,6 6v12a6,6 0,0 1,-6 6h-46a6,6 0,0 1,-6 -6v-12a6,6 0,0 1,6 -6z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M33,60h26v3h-26z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M33,67h16v2.5h-16z" />
+</vector>
